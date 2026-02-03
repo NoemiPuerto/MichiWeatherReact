@@ -5,7 +5,7 @@ import ForecastHourly from "../components/ForecastHourly";
 import ForecastWeekly from "../components/ForecastWeekly";
 import Stats from "../components/Stats";
 
-import { getWeatherByCityName, getWeatherByCoords } from "../services/weatherApi";
+import { getWeatherByCityName} from "../services/weatherApi";
 import { normalizeWeather } from "../utils/normalizeWeather";
 
 type City = {
@@ -34,6 +34,7 @@ export default function WeatherPage() {
       setLoading(true);
       const { raw, cityName } = await getWeatherByCityName(name);
       const norm = normalizeWeather({ raw, cityName });
+      console.log("HOURLY:", norm.hourly);
       setCity(norm);
 
       navigate(`/weather/${encodeURIComponent(cityName)}`, { replace: true });
